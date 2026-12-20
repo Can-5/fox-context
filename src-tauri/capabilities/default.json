@@ -2,14 +2,6 @@
   "identifier": "default",
   "description": "Default capability set for FoxContext",
   "permissions": [
-    "core:path:allow-scope",
-    "core:event:listen",
-    "core:window:allow-open",
-    "shell:allow-open",
-    "fs:allow-read",
-    "fs:allow-write",
-    "fs:allow-create-dir",
-    "dialog:allow-open",
-    "notification:allow"
+    "core:default"
   ]
 }

@@ -1,46 +1,58 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+use std::env;
+use std::process;
 
-use std::sync::Arc;
-use tauri::Manager;
-use tokio::sync::Mutex;
-
-mod commands;
 mod db;
 mod mcp;
-mod ollama;
-mod tray;
 
 use db::ContextDb;
-use mcp::McpServer;
-
-struct AppState {
-  db: Arc<Mutex<ContextDb>>,
-  mcp: Arc<Mutex<Option<McpServer>>>,
-}
 
 fn main() {
-  tauri::Builder::default()
-    .plugin(tauri_plugin_log::Builder::new().build())
-    .manage(AppState {
-      db: Arc::new(Mutex::new(ContextDb::new().expect("failed to open context db"))),
-      mcp: Arc::new(Mutex::new(None)),
-    })
-    .invoke_handler(tauri::generate_handler![
-      commands::health_check,
-      commands::get_settings,
-      commands::save_settings,
-      commands::search_context,
-      commands::get_context_history,
-      commands::list_mcp_servers,
-      commands::start_mcp_server,
-      commands::stop_mcp_server,
-      commands::get_stats,
-    ])
-    .setup(|app| {
-      let app_handle = app.handle().clone();
-      tray::create_tray(&app_handle)?;
-      Ok(())
-    })
-    .run(tauri::generate_context!())
-    .expect("error while running FoxContext application");
+  let args: Vec<String> = env::args().collect();
+
+  if args.len() < 2 {
+    eprintln!("Usage: fox-context <command> [args]");
+    eprintln!("Commands:");
+    eprintln!("  mcp                  Start MCP server (stdio transport)");
+    eprintln!("  search <query>       Search local context");
+    eprintln!("  history              List recent context entries");
+    eprintln!("  status               Show context store statistics");
+    process::exit(1);
+  }
+
+  match args[1].as_str() {
+    "mcp" => {
+      let db = ContextDb::new().expect("failed to open context db");
+      let mut server = mcp::McpServer::new(std::sync::Arc::new(std::sync::Mutex::new(db)));
+      server.start_stdio().expect("MCP server failed");
+    }
+    "search" => {
+      if args.len() < 3 {
+        eprintln!("Usage: fox-context search <query>");
+        process::exit(1);
+      }
+      let db = ContextDb::new().expect("failed to open context db");
+      let results = db.search_entries(&args[2], 50).expect("search failed");
+      for entry in results {
+        println!("{} | {} | {}", entry.created_at, entry.title, entry.path.unwrap_or_default());
+      }
+    }
+    "history" => {
+      let db = ContextDb::new().expect("failed to open context db");
+      let entries = db.list_entries(100).expect("history failed");
+      for entry in entries {
+        println!("{} | {} | {} | {}", entry.created_at, entry.r#type, entry.title, entry.path.unwrap_or_default());
+      }
+    }
+    "status" => {
+      let db = ContextDb::new().expect("failed to open context db");
+      let (count, types) = db.stats().expect("stats failed");
+      println!("FoxContext status:");
+      println!("  Entries: {}", count);
+      println!("  Types: {}", types);
+    }
+    _ => {
+      eprintln!("Unknown command: {}", args[1]);
+      process::exit(1);
+    }
+  }
 }

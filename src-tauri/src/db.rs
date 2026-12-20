@@ -1,8 +1,10 @@
 use rusqlite::{Connection, OpenFlags};
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tauri::{AppHandle, Manager};
 
+use serde::Serialize;
+
+#[derive(Serialize, Clone, Debug)]
 pub struct ContextEntry {
   pub id: i64,
   pub r#type: String,
@@ -23,7 +25,7 @@ impl ContextDb {
     let app_dir = dirs::data_dir()
       .unwrap_or_else(|| PathBuf::from("."))
       .join("fox-context");
-    std::fs::create_dir_all(&app_dir)?;
+    let _ = std::fs::create_dir_all(&app_dir);
     let db_path = app_dir.join("context.db");
 
     let conn = Connection::open_with_flags(&db_path, OpenFlags::default())?;
@@ -100,7 +102,6 @@ impl ContextDb {
   }
 
   pub fn search_entries(&self, query: &str, limit: i64) -> rusqlite::Result<Vec<ContextEntry>> {
-    // Simple full-text search fallback; semantic search via Ollama handled in commands
     let conn = self.conn.lock().unwrap();
     let mut stmt = conn.prepare(
       "SELECT id, type, title, content, path, embedding, created_at, updated_at
@@ -140,12 +141,4 @@ impl ContextDb {
     )?;
     Ok((count, by_type))
   }
-}
-
-pub fn get_db_path(app: &AppHandle) -> PathBuf {
-  app.path_resolver()
-    .app_data_dir()
-    .unwrap_or_else(|| PathBuf::from("."))
-    .join("fox-context")
-    .join("context.db")
 }

@@ -4,7 +4,7 @@
   "identifier": "app.foxcontext.bridge",
   "build": {
     "frontendDist": "../web",
-    "devPath": "http://localhost:1420"
+    "devUrl": "http://localhost:1420"
   },
   "app": {
     "withGlobalTauri": true,
@@ -25,27 +25,6 @@
   "bundle": {
     "category": "Utility",
     "resources": [],
-    "icon": ["icons/icon.png"]
-  },
-  "cli": {
-    "description": "FoxContext CLI — local-first MCP bridge & context memory",
-    "args": [
-      {
-        "name": "mcp",
-        "description": "Start MCP server for AI agent integration",
-        "short": 'm'
-      },
-      {
-        "name": "search",
-        "description": "Search local context with natural language",
-        "short": 's',
-        "takes_value": true
-      },
-      {
-        "name": "status",
-        "description": "Show context store status and statistics",
-        "short": 't'
-      }
-    ]
+    "icon": ["icons/icon.svg"]
   }
 }
