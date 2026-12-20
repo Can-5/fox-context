@@ -1,0 +1,51 @@
+{
+  "productName": "FoxContext",
+  "version": "0.1.0",
+  "identifier": "app.foxcontext.bridge",
+  "build": {
+    "frontendDist": "../web",
+    "devPath": "http://localhost:1420"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "title": "FoxContext",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "category": "Utility",
+    "resources": [],
+    "icon": ["icons/icon.png"]
+  },
+  "cli": {
+    "description": "FoxContext CLI — local-first MCP bridge & context memory",
+    "args": [
+      {
+        "name": "mcp",
+        "description": "Start MCP server for AI agent integration",
+        "short": 'm'
+      },
+      {
+        "name": "search",
+        "description": "Search local context with natural language",
+        "short": 's',
+        "takes_value": true
+      },
+      {
+        "name": "status",
+        "description": "Show context store status and statistics",
+        "short": 't'
+      }
+    ]
+  }
+}

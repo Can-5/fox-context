@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fox-context": {
+      "command": "fox-context",
+      "args": ["--mcp"]
+    }
+  }
+}

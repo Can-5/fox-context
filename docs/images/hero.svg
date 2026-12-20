@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <!-- App window -->
+  <rect x="60" y="60" width="1080" height="510" rx="12" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <!-- Topbar -->
+  <rect x="60" y="60" width="1080" height="56" rx="12 12 0 0" fill="#ffffff"/>
+  <line x1="60" y1="116" x2="1140" y2="116" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="100" y="90" font-family="sans-serif" font-size="18" font-weight="700" fill="#1a1a1a">FOX<span style="opacity:0.8">CONTEXT</span></text>
+  <text x="100" y="108" font-family="sans-serif" font-size="11" fill="#666666">local MCP bridge &amp; context memory</text>
+  <!-- Status pills -->
+  <rect x="700" y="82" width="140" height="24" rx="12" fill="#fdecea"/>
+  <text x="770" y="99" font-family="monospace" font-size="12" fill="#b3261e" text-anchor="middle">● MCP: RUNNING</text>
+  <rect x="860" y="82" width="160" height="24" rx="12" fill="#e8f5e9"/>
+  <text x="940" y="99" font-family="monospace" font-size="12" fill="#2e7d32" text-anchor="middle">● ZERO TELEMETRY</text>
+  <!-- Sidebar -->
+  <rect x="60" y="116" width="260" height="454" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="90" y="150" font-family="sans-serif" font-size="14" fill="#e3a857">⌁ MCP Servers</text>
+  <text x="90" y="185" font-family="sans-serif" font-size="14" fill="#666666">🔍 Context Search</text>
+  <text x="90" y="220" font-family="sans-serif" font-size="14" fill="#666666">📜 History</text>
+  <text x="90" y="255" font-family="sans-serif" font-size="14" fill="#666666">⚙ Settings</text>
+  <!-- Content area -->
+  <text x="380" y="160" font-family="sans-serif" font-size="24" font-weight="700" fill="#1a1a1a">MCP Servers</text>
+  <text x="380" y="182" font-family="sans-serif" font-size="13" fill="#666666">Expose local desktop resources to AI agents.</text>
+  <!-- Table -->
+  <rect x="380" y="220" width="760" height="200" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="380" y="220" width="760" height="40" fill="#f5f5f5"/>
+  <text x="400" y="242" font-family="sans-serif" font-size="13" font-weight="600" fill="#666666">Tool</text>
+  <text x="600" y="242" font-family="sans-serif" font-size="13" font-weight="600" fill="#666666">Description</text>
+  <text x="1000" y="242" font-family="sans-serif" font-size="13" font-weight="600" fill="#666666">Status</text>
+  <rect x="380" y="260" width="760" height="40" fill="#fafafa"/>
+  <text x="400" y="282" font-family="sans-serif" font-size="13" fill="#1a1a1a">fox_context.read_file</text>
+  <text x="600" y="282" font-family="sans-serif" font-size="13" fill="#666666">Read a local file</text>
+  <rect x="960" y="268" width="40" height="16" rx="8" fill="#e8f5e9"/>
+  <text x="980" y="280" font-family="monospace" font-size="11" fill="#2e7d32" text-anchor="middle">active</text>
+  <!-- Footer note -->
+  <text x="380" y="460" font-family="sans-serif" font-size="12" fill="#666666">No cloud · No account · Zero telemetry · Local data only</text>
+  <!-- Badge -->
+  <rect x="1000" y="150" width="140" height="32" rx="8" fill="#e3a857"/>
+  <text x="1070" y="169" font-family="sans-serif" font-size="12" font-weight="700" fill="#1a1a1a" text-anchor="middle">MIT · v0.1.0</text>
+</svg>
